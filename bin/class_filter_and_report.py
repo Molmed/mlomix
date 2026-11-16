@@ -87,7 +87,7 @@ def main():
             plot_empty(f"No 'class' column found for {modality_label}", f"Class Distribution ({modality_label})", svg_filtered)
             pd.DataFrame(columns=["class", "Count"]).to_csv(tsv_all, sep='\t', index=False)
             pd.DataFrame(columns=["class", "Count"]).to_csv(tsv_filtered, sep='\t', index=False)
-            return subdf, pd.DataFrame(columns=subdf.columns)
+            return subdf, subdf
 
         classes = subdf['class'].dropna()
         if classes.empty:
@@ -96,7 +96,7 @@ def main():
             plot_empty(f"'class' column has no values for {modality_label}", f"Class Distribution ({modality_label})", svg_filtered)
             pd.DataFrame(columns=["class", "Count"]).to_csv(tsv_all, sep='\t', index=False)
             pd.DataFrame(columns=["class", "Count"]).to_csv(tsv_filtered, sep='\t', index=False)
-            return subdf, pd.DataFrame(columns=subdf.columns)
+            return subdf, subdf
 
         # All report
         plot_class_distribution(classes, f"Class Distribution ({modality_label}) - All", svg_all)

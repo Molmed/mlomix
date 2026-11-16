@@ -27,7 +27,7 @@ process CLASS_FILTER_AND_REPORT {
     task.ext.when == null || task.ext.when
 
     script:
-    def classifier_configured = params.classifier_name && params.classifier_version
+    def classifier_configured = params.classifier_name
     def gex_class_file_arg = !classifier_configured && gex_classes_file ? "--gex-classes-file ${gex_classes_file}" : ""
     def dnam_classes_file_arg = !classifier_configured && dnam_classes_file ? "--dnam-classes-file ${dnam_classes_file}" : ""
     def gex_min_arg = !classifier_configured && params.gex_min_samples_per_class != null ? "--gex-min ${params.gex_min_samples_per_class}" : ""
