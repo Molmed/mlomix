@@ -1,0 +1,8 @@
+name: filter_by_list
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - pip
+  - pip:
+    - gene-thesaurus==3.2.0
