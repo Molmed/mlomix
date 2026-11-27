@@ -88,7 +88,19 @@ process TSNE {
 
             n_samples = data.shape[0]
             if n_samples < 4:
-                raise ValueError("Need at least 4 samples with non-missing values for t-SNE")
+                plt.figure(figsize=self._FIG_SIZE)
+                plt.axis('off')
+                plt.text(
+                    0.5,
+                    0.5,
+                    f"t-SNE skipped: at least 4 samples with non-missing values are required (found {n_samples})",
+                    ha='center',
+                    va='center',
+                    wrap=True
+                )
+                plt.savefig(self._filename)
+                plt.close()
+                return
             if data.shape[1] < 1:
                 raise ValueError("No usable features remain after removing all-missing columns")
 
