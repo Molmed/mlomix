@@ -36,9 +36,10 @@ workflow UTILS_NFSCHEMA_PLUGIN {
         if(parameters_schema) {
             help_options << [parametersSchema: parameters_schema]
         }
+        help_parameter = params.help instanceof String && !params.help.equalsIgnoreCase('true') ? params.help : ""
         log.info paramsHelp(
             help_options,
-            params.help instanceof String ? params.help : "",
+            help_parameter,
         )
         exit 0
     }
@@ -65,10 +66,10 @@ workflow UTILS_NFSCHEMA_PLUGIN {
         if(parameters_schema) {
             validateOptions << [parametersSchema: parameters_schema]
         }
+        validateOptions << [cast_cli_params: true]
         validateParameters(validateOptions)
     }
 
     emit:
     dummy_emit = true
 }
-

@@ -27,9 +27,18 @@ include { resolveClassifierConfig } from './subworkflows/local/utils_nfcore_mlom
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 */
 
+def normalizeBooleanParam(value) {
+    if (value instanceof String) {
+        if (value.equalsIgnoreCase('true')) return true
+        if (value.equalsIgnoreCase('false')) return false
+    }
+    value
+}
+
 // Fetch the FASTA path from the selected iGenomes configuration.
 params.fasta = getGenomeAttribute('fasta')
-params.tsne = params.tsne ?: true
+params.tsne = params.tsne == null ? true : normalizeBooleanParam(params.tsne)
+params.batch_correction = normalizeBooleanParam(params.batch_correction)
 params.gex_norm_factors_file = params.gex_norm_factors_file ?: null
 params.inference = params.inference.toString().toBoolean()
 params.alpha = params.alpha as BigDecimal

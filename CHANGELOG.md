@@ -11,6 +11,10 @@ Initial release of nf-core/mlomix, created with the [nf-core](https://nf-co.re/)
 
 ### `Fixed`
 
+- Cast CLI parameters to their schema types during validation, avoiding type errors for numeric CLI values.
+
 ### `Dependencies`
+
+- Upgrade nf-schema to 2.7.2; Nextflow 25.10.0 or later is now required.
 
 ### `Deprecated`
